@@ -3,7 +3,7 @@
 [user]
 	name = gruvw
 	email = gruvw.dev@gmail.com
-	signingkey = 8683D16D8BDBB528
+	signingkey = B21C0F1F572DC578
 
 [init]
 	defaultBranch = main
@@ -98,3 +98,5 @@ lg = log --graph --abbrev-commit --decorate --format=format:'%C(bold blue)%h%C(r
 	gpgsign = true
 [gpg]
 	program = gpg
+[pager]
+	log = false

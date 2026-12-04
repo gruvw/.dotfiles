@@ -137,14 +137,25 @@ autocmd({ "BufNewFile", "BufRead" }, {
 -- Auto LSP enable
 autocmd({ "BufNewFile", "BufRead" }, {
   pattern = { "*.py", "*.dart", "*.rs", "*.lua", "*.go", "*.c", "*.cpp", "*.tex", "*.latex", "*.md", "*.html", "*.css",
-    "*.scss", "*.json", "*.typ", "*.go", "*.mjs", "*.js", },
+  "*.scss", "*.json", "*.typ", "*.go", "*.mjs", "*.js" },
   callback = function()
     if vim.g.lsp_off then
       return
     end
 
     require("lspconfig")
-    vim.cmd([[:LspStart<CR>]])
+    if not vim.g.lsp_off then
+      vim.lsp.enable({
+        "clangd",
+        "cssls",
+        "tinymist",
+        "pyright",
+        "rust_analyzer",
+        "ts_ls",
+        "lua_ls",        -- *.lua
+        "html", "jsonls",
+      })
+    end
   end,
 })
 

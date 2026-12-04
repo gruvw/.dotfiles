@@ -1,11 +1,17 @@
 " ~/.config/vifm/vifmrc
 
+" Empty trash: `rm -rf ~/.local/share/vifm/Trash`
+
 plugin load
 
 set dotdirs=0
 
-" Open files
-filetype *str,*.conf,*.jsonc,*.fish,*.typ,*.nu,*.cu,*.ino,*.s,*.md,*.tex,*.py,*.dart,*.c,*.rs,Makefile,*.json,*.js,*.txt,*.html,*.css,*.xml,*.java,*.cpp,*.php,*.rb,*.sql,*.swift,*.go,*.yaml,*.toml,*.h,*.hpp,*.pl,*.lua,*.sh,*.bat,*.powershell,*.ini,*.cfg,*.yml,*.cmake,*.r,*.matlab,*.asm,*.scss,*.less,*.sass,*.jsp,*.jsx,*.ts,*.tsx,*.vb,*.vbs,*.perl,*.groovy,*.scala,*.kotlin,*.gradle,*.swift,*.rust,*.elixir,*.erl,*.clojure,*arb nvim %c
+" Open files in neovim
+filetype *.http,*.desktop,*rc,*.nix,*.kdl,*.str,*.conf,*.jsonc,*.fish,*.typ,*.nu,*.cu,*.ino,*.s,*.md,*.tex,*.py,*.dart,*.c,*.rs,Makefile,*.json,*.js,*.txt,*.html,*.css,*.xml,*.java,*.cpp,*.php,*.rb,*.sql,*.swift,*.go,*.yaml,*.toml,*.h,*.hpp,*.pl,*.lua,*.sh,*.bat,*.powershell,*.ini,*.cfg,*.yml,*.cmake,*.r,*.matlab,*.asm,*.scss,*.less,*.sass,*.jsp,*.jsx,*.ts,*.tsx,*.vb,*.vbs,*.perl,*.groovy,*.scala,*.kotlin,*.gradle,*.swift,*.rust,*.elixir,*.erl,*.clojure,*arb nvim %c
+
+filetype *.pdf setsid evince %c >/dev/null 2>&1 &
+
+filetype *.flac setsid vlc %c >/dev/null 2>&1 &
 
 " Own config
 " Key map (used ZQ<CR> to close)
@@ -17,7 +23,7 @@ nnoremap <space>v :!nvim %c:p<CR>
 nnoremap <space>n :!nvim %c:p<CR>
 nnoremap <space>h za
 nnoremap <space>N :!nemo . &<CR>
-nnoremap <space><CR> :!nohup kitty &>/dev/null &<CR>
+nnoremap <space><CR> :!nohup alacritty &>/dev/null &<CR>
 nnoremap <space>f :FZFlocate<CR>
 
 nnoremap os :vsplit<CR>
@@ -35,25 +41,25 @@ nnoremap cw cW
 nnoremap cW cw
 
 " Utils
-nnoremap yp :!echo -n %c:p | xclip -selection clipboard %i<cr>:echo expand('%"c:p') "is yanked to clipboard"<cr>
-nnoremap yP :!echo -n %d:p | xclip -selection clipboard %i<cr>:echo expand('%"d:p') "is yanked to clipboard"<cr>
+nnoremap yp :!echo -n %c:p | wl-copy %i<cr>:echo expand('%"c:p') "is yanked to clipboard"<cr>
+nnoremap yP :!echo -n %d:p | wl-copy %i<cr>:echo expand('%"d:p') "is yanked to clipboard"<cr>
 
 " Paste clipboard image
-nnoremap <space>p :!if [ ! -f clip.png ]; then xclip -selection clipboard -t image/png -o > clip.png; else echo "File clip.png already exists!"; fi<CR>
+nnoremap <space>p :!if [ ! -f clip.png ]; then wl-paste -t image/png > clip.png; else echo "File clip.png already exists!"; fi<CR>
 
 " TODO make them usable as command arg>
 " nnoremap Zp :!echo %c:p<CR>:exit<CR
 " nnoremap ZP :!echo %d:p<CR>:exit<CR>
 
 " Drag and drop
-command! dragon dragon -a -x %f
+command! dragon dragon-drop -a -x %f
 noremap <space>d :dragon<CR>
 
 " Use editor to rename
 nnoremap cw :rename<cr>
 
 " Options
-" only
+only
 set relativenumber
 set number
 
@@ -116,25 +122,34 @@ command! FZFlocate : set noquickview
 " marks
 
 mark R /
-mark h ~/
+mark H ~/
+
 mark D ~/Downloads
-mark s ~/SynologyDrive
-mark p ~/SynologyDrive/Programmation
-mark e ~/SynologyDrive/EPFL
-mark 1 ~/SynologyDrive/EPFL/MA1
-mark 2 ~/SynologyDrive/EPFL/MA2
-mark 3 ~/SynologyDrive/EPFL/MA3
-mark 4 ~/SynologyDrive/EPFL/MA4
-mark b ~/SynologyDrive/EPFL/MA2
-mark d ~/.dotfiles
-mark m /media/gruvw/
-mark t ~/SynologyDrive/tmp
-mark T ~/Documents/tmp
-mark o ~/Documents
-mark r ~/Documents/repositories
 mark v ~/.local/share/vifm/Trash
+mark m /media/gruvw/
+mark o ~/Documents
+
+mark h ~/data
+mark l ~/data/Lucas
+mark p ~/data/Lucas/Programmation
+mark r ~/data/repositories
+mark d ~/data/repositories/.dotfiles
+mark n ~/data/repositories/nix
+
+mark e ~/data/Lucas/EPFL
+mark 1 ~/data/Lucas/EPFL/MA1
+mark 2 ~/data/Lucas/EPFL/MA2
+mark 3 ~/data/Lucas/EPFL/MA3
+mark 4 ~/data/Lucas/EPFL/MA4
+mark b ~/data/Lucas/EPFL/MA3
+
+mark t ~/data/tmp
+mark T ~/data/Lucas/tmp
 
 " ------------------------------------------------------------------------------
+
+" enable hidden files
+set dotfiles
 
 " :com[mand][!] command_name action
 " The following macros can be used in a command
