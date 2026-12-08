@@ -113,11 +113,20 @@ keymap("v", "P", "pgvy`]", remap)
 keymap("n", "zh", [[:let @/ = ""<CR>]], remap)
 
 -- Open terminal in new WM window
-keymap("n", "<leader><CR>", [[:silent exec "!nohup alacritty &>/dev/null &"<CR>]], remap)
+vim.keymap.set("n", "<leader><CR>", function()
+  vim.fn.jobstart({ "alacritty", "--working-directory", vim.fn.expand("%:p:h") }, { detach = true })
+end)
+vim.keymap.set("n", "<leader><S-CR>", function()
+  vim.fn.jobstart({ "alacritty", "--working-directory", vim.fn.getcwd() }, { detach = true })
+end)
 
 -- Open VIFM in cwd
-keymap("n", "<leader>V", [[:silent exec "!nohup alacritty -e vifm &>/dev/null &"<CR>]], remap)
-keymap("n", "<leader>v", [[:silent exec "!nohup alacritty -e vifm " . expand('%:p:h') . " &>/dev/null &"<CR>]], remap)
+vim.keymap.set("n", "<leader>v", function()
+  vim.fn.jobstart({ "alacritty", "-e", "vifm", vim.fn.expand("%:p:h") }, { detach = true })
+end)
+vim.keymap.set("n", "<leader>V", function()
+  vim.fn.jobstart({ "alacritty", "-e", "vifm", vim.fn.getcwd() }, { detach = true })
+end)
 
 -- LSP
 keymap("n", "<leader>le", function()

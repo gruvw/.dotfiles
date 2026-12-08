@@ -31,4 +31,11 @@ return {
       require("nvim-autopairs").setup()
     end
   },
+
+  {
+    -- https://github.com/nvim-mini/mini.ai
+    "nvim-mini/mini.ai",
+    version = "*", -- stable branch
+    opts = {},
+  },
 }

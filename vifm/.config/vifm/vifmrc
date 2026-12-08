@@ -36,10 +36,6 @@ nnoremap <space> <nop>
 nnoremap Zz :q<CR>
 nnoremap Zq :q<CR>
 
-" Switch cw wich cW
-nnoremap cw cW
-nnoremap cW cw
-
 " Utils
 nnoremap yp :!echo -n %c:p | wl-copy %i<cr>:echo expand('%"c:p') "is yanked to clipboard"<cr>
 nnoremap yP :!echo -n %d:p | wl-copy %i<cr>:echo expand('%"d:p') "is yanked to clipboard"<cr>
@@ -107,7 +103,8 @@ endif
 
 " Set custom status line look
 
-set statusline="  %= %A %10u:%-7g %15s %20d  "
+set statusline="  %= %A %10u:%-7g %7E %d  "
+set rulerformat="%l/%S %[+%x%]"
 
 " ------------------------------------------------------------------------------
 
