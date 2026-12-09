@@ -1,0 +1,46 @@
+#!/usr/bin/env bash
+# touch-free NAME
+#
+# Create an empty file called NAME, or the first free variant of it
+# (name_1.ext, name_2.ext, ...) if that name is taken, then print the name of
+# the file it created. NAME may include a directory (dir/name.ext); the
+# printed name then includes it too.
+#
+# The suffix goes before the last extension: "app.txt" -> "app_1.txt",
+# "config" -> "config_1", ".bashrc" -> ".bashrc_1".
+
+set -e
+
+if [ "$#" -ne 1 ] || [ -z "$1" ]; then
+    echo "usage: ${0##*/} NAME" >&2
+    exit 2
+fi
+
+case "$1" in
+    */*) dir="${1%/*}/" base="${1##*/}" ;;
+    *) dir="" base="$1" ;;
+esac
+
+if [ -z "$base" ]; then
+    echo "${0##*/}: '$1' has no file name" >&2
+    exit 2
+fi
+
+stem="${base%.*}"
+ext="${base#"$stem"}"
+if [ -z "$stem" ]; then # dotfile like ".bashrc": no extension
+    stem="$base"
+    ext=""
+fi
+
+n="$base"
+i=1
+while [ -e "$dir$n" ] || [ -L "$dir$n" ]; do
+    n="${stem}_$i$ext"
+    i=$((i + 1))
+done
+
+# noclobber: never truncate a file that appeared in the meantime
+set -o noclobber
+: >"$dir$n"
+printf '%s' "$dir$n"
