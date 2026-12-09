@@ -70,10 +70,14 @@ run_command() {
         # this works with any file name and whatever 'shell' your vifmrc sets
         self_dir=$(dirname -- "$(readlink -f -- "$(command -v -- "$0")")")
         export VIFM_SAVE_NAME="$name" VIFM_TOUCH_FREE="$self_dir/touch-free"
+        # When entering a folder that has a file with the suggested name, put
+        # the cursor on it, so overwriting it is just <Enter>
+        jump_ac="autocmd DirEnter * if system('[ -e \"\$VIFM_SAVE_NAME\" ] && printf 1') == '1' | execute 'goto' fnameescape(\$VIFM_SAVE_NAME) | endif"
         s_map="nnoremap s :execute 'goto' fnameescape(system('\"\$VIFM_TOUCH_FREE\" \"\$VIFM_SAVE_NAME\"'))<cr>"
         set -- "$@" $cmd --choose-files "$out" -c "only" -c "nnoremap <esc> :cquit<cr>" \
             -c "set shell=sh shellcmdflag=-c" \
             -c "$s_map" \
+            -c "$jump_ac" \
             -c "$(hint "Save As: $name" "<Enter> on a file to save, <s> create file, <Esc> cancel")" \
             --select "$path"
     elif [ "$directory" = "1" ]; then
