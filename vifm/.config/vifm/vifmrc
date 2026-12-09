@@ -123,7 +123,7 @@ mark H ~/
 
 mark D ~/Downloads
 mark v ~/.local/share/vifm/Trash
-mark m /media/gruvw/
+mark m /run/media/gruvw/
 mark o ~/Documents
 
 mark h ~/data

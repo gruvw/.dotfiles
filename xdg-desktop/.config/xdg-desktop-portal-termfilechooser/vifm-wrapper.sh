@@ -71,13 +71,20 @@ run_command() {
         self_dir=$(dirname -- "$(readlink -f -- "$(command -v -- "$0")")")
         export VIFM_SAVE_NAME="$name" VIFM_TOUCH_FREE="$self_dir/touch-free"
         # When entering a folder that has a file with the suggested name, put
-        # the cursor on it, so overwriting it is just <Enter>
-        jump_ac="autocmd DirEnter * if system('[ -e \"\$VIFM_SAVE_NAME\" ] && printf 1') == '1' | execute 'goto' fnameescape(\$VIFM_SAVE_NAME) | endif"
-        s_map="nnoremap s :execute 'goto' fnameescape(system('\"\$VIFM_TOUCH_FREE\" \"\$VIFM_SAVE_NAME\"'))<cr>"
+        # the cursor on it, so overwriting it is just <Enter>.
+        # Going up to a parent folder is the exception: vifm then puts the
+        # cursor back on the folder you came from, after DirEnter has run.
+        # <S> does the same jump on demand for that case
+        jump="if system('[ -e \"\$VIFM_SAVE_NAME\" ] && printf 1') == '1' | execute 'goto' fnameescape(\$VIFM_SAVE_NAME)"
+        jump_args=(
+            -c "autocmd DirEnter * $jump | endif"
+            -c "nnoremap <silent> S :$jump | else | echo \$VIFM_SAVE_NAME . ' is not in this folder' | endif<cr>"
+        )
+        s_map="nnoremap <silent> s :execute 'goto' fnameescape(system('\"\$VIFM_TOUCH_FREE\" \"\$VIFM_SAVE_NAME\"'))<cr>"
         set -- "$@" $cmd --choose-files "$out" -c "only" -c "nnoremap <esc> :cquit<cr>" \
             -c "set shell=sh shellcmdflag=-c" \
             -c "$s_map" \
-            -c "$jump_ac" \
+            "${jump_args[@]}" \
             -c "$(hint "Save As: $name" "<Enter> on a file to save, <s> create file, <Esc> cancel")" \
             --select "$path"
     elif [ "$directory" = "1" ]; then
