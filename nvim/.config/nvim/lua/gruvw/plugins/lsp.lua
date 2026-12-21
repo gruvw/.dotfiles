@@ -35,6 +35,8 @@ return {
         },
       })
 
+      vim.lsp.config("lua_ls", require("gruvw.lsp.lua_ls"))
+
       vim.lsp.enable({
         "clangd",
         "cssls",
@@ -42,6 +44,7 @@ return {
         "pyright",
         "rust_analyzer",
         "ts_ls",
+        "lua_ls",
       })
     end
   },
@@ -50,11 +53,7 @@ return {
     -- https://github.com/saghen/blink.cmp
     "saghen/blink.cmp",
     version = "1.*",
-    lazy = true,
-    dependencies = {
-      -- https://github.com/L3MON4D3/LuaSnip
-      "LuaSnip",
-    },
+    event = "InsertEnter",
     opts = {
       keymap = {
         preset = "none",

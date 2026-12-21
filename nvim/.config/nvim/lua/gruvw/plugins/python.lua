@@ -4,6 +4,7 @@ return {
   {
   -- https://github.com/kiyoon/jupynium.nvim
     "kiyoon/jupynium.nvim",
+    ft = { "python", },
     config = function()
       require("jupynium").setup({
         python_host = vim.fn.expand("~/.venvs/jupynium/bin/python"),

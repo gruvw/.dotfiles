@@ -4,6 +4,7 @@ return {
   {
     -- https://github.com/nvim-flutter/flutter-tools.nvim
     "nvim-flutter/flutter-tools.nvim",
+    ft = { "dart", },
     dependencies = {
       "plenary.nvim",
     },

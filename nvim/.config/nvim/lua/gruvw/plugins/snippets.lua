@@ -11,7 +11,7 @@ return {
       "nvim-treesitter",
     },
     build = "make install_jsregexp",
-    event = "VeryLazy",
+    event = "InsertEnter",
     config = function()
       local ls = require("luasnip")
       local types = require("luasnip.util.types")

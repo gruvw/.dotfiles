@@ -82,7 +82,7 @@ run_command() {
         )
         s_map="nnoremap <silent> s :execute 'goto' fnameescape(system('\"\$VIFM_TOUCH_FREE\" \"\$VIFM_SAVE_NAME\"'))<cr>"
         set -- "$@" $cmd --choose-files "$out" -c "only" -c "nnoremap <esc> :cquit<cr>" \
-            -c "set shell=sh shellcmdflag=-c" \
+            -c "set shell=/bin/sh shellcmdflag=-c" \
             -c "$s_map" \
             "${jump_args[@]}" \
             -c "$(hint "Save As: $name" "<Enter> on a file to save, <s> create file, <Esc> cancel")" \

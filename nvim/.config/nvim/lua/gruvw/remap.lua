@@ -113,10 +113,10 @@ keymap("v", "P", "pgvy`]", remap)
 keymap("n", "zh", [[:let @/ = ""<CR>]], remap)
 
 -- Open terminal in new WM window
-vim.keymap.set("n", "<leader><CR>", function()
+vim.keymap.set("n", "<leader><S-CR>", function()
   vim.fn.jobstart({ "alacritty", "--working-directory", vim.fn.expand("%:p:h") }, { detach = true })
 end)
-vim.keymap.set("n", "<leader><S-CR>", function()
+vim.keymap.set("n", "<leader><CR>", function()
   vim.fn.jobstart({ "alacritty", "--working-directory", vim.fn.getcwd() }, { detach = true })
 end)
 
@@ -134,11 +134,11 @@ keymap("n", "<leader>le", function()
   -- require("jdtls")
   -- require("dap")
   require("lspconfig")
-  vim.cmd([[:LspStart<CR>]])
+  vim.cmd("lsp enable")
   vim.g.lsp_off = false
 end, remap)
 keymap("n", "<leader>ls", function()
-  vim.cmd([[:LspStop<CR>]])
+  vim.cmd("lsp disable")
   vim.g.lsp_off = true
 end, remap)
 keymap("n", "<leader>lz", function() vim.diagnostic.enable(false) end, remap)
@@ -297,26 +297,11 @@ keymap("n", "<leader>H", [[:lua require("hex").toggle()<CR>]], remap)
 keymap("n", "<leader>hr", function() require("kulala").run() end, remap)
 
 -- Run (r)
-local overseer = require("overseer")
-
-overseer.run_template_always_picker = function()
-  overseer.picker({
-    sources = {
-      {
-        name = "Templates",
-        finder = overseer.template_finder(),
-        item_label = function(item) return item.name end,
-        on_select = function(item) overseer.run(item.id) end,
-      },
-    },
-    title = "Choose Template",
-  })
-end
-keymap("n", "<leader>ro", [[:lua require("overseer").toggle()<CR>]], remap)
-keymap("n", "<leader>rr", [[:w<CR>:lua require("overseer").run_task()<CR>]], remap)
-keymap("n", "<leader>rl", [[:w<CR>:lua overseer_restart()<CR>]], remap)
-keymap("n", "<leader>rt", [[:w<CR>:lua overseer_term()<CR>]], remap)
-keymap("n", "<leader>rs", [[:w<CR>:lua overseer_stop()<CR>]], remap)
+keymap("n", "<leader>ro", function() require("overseer").toggle() end, remap)
+keymap("n", "<leader>rr", function() vim.cmd.write(); require("overseer").run_task() end, remap)
+keymap("n", "<leader>rl", function() vim.cmd.write(); overseer_restart() end, remap)
+keymap("n", "<leader>rt", function() vim.cmd.write(); overseer_term() end, remap)
+keymap("n", "<leader>rs", function() vim.cmd.write(); overseer_stop() end, remap)
 
 -- Nvim DAP (d)
 keymap("n", "<leader>dc", function() require("dap").continue() end, remap)

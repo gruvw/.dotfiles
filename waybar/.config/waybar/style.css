@@ -1,6 +1,10 @@
+/* command to reload waybar */
+/* pkill -SIGUSR2 -x .waybar-wrapped */
+
 /* custom CSS properties needs GTK4, https://github.com/Alexays/Waybar/issues/4411 */
 @define-color bg #1F1F1F;
 @define-color bg-light #292929;
+@define-color muted #666666;
 @define-color green #69FC9A;
 @define-color white #F4F4F4;
 @define-color separator rgba(255, 255, 255, 0.5);
@@ -42,22 +46,63 @@ button {
     ), linear-gradient(@bg-light, @bg-light);
 }
 
+/* Workspaces */
 #workspaces button {
     padding: 0 4px;
 }
 
+/* Occupied workspace */
+#workspaces button label {
+    color: @white;
+}
+
+/* Empty workspace */
+#workspaces button.empty label {
+    color: @muted;
+}
+
+/* Visible but unfocused workspace (shown on an unfocused monitor) */
+#workspaces button.active {
+    box-shadow: inset 0px 2px 0px 0px @muted;
+}
+
+/* Hovered workspace */
 #workspaces button:hover {
-    background: @bg-light;
+    background-color: @bg-light;
     /* use box-shadow instead of border so the text isn't offset */
     box-shadow: inset 0px 2px 0px 0px @white;
 }
 
-/* active workspace */
+#workspaces button:hover label {
+    color: @white;
+}
+
+/* Focused workspace */
 #workspaces button.focused {
     box-shadow: inset 0px 2px 0px 0px @green;
 }
+
+/* Urgent workspace */
 #workspaces button.urgent {
     background-color: @red;
+}
+
+#workspaces button.urgent label {
+    color: @white;
+}
+
+/* Workspaces on different monitor */
+window#waybar.main #workspaces button:not(.current_output) {
+    background-image: linear-gradient(
+        to bottom,
+        @orange 0px,
+        @orange 2px,
+        transparent 2px,
+        transparent 3px
+    );
+    background-size: 100% 3px;
+    background-position: bottom center;
+    background-repeat: no-repeat;
 }
 
 #cpu,

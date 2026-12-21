@@ -10,6 +10,7 @@ return {
     },
     config = function()
       local overseer = require("overseer")
+
       overseer.setup({
         -- TODO use custom templates for cargo and make
         templates = {
@@ -125,6 +126,20 @@ return {
         if module_name then
           overseer.register_template(require("gruvw.overseer." .. module_name))
         end
+      end
+
+      overseer.run_template_always_picker = function()
+        overseer.picker({
+          sources = {
+            {
+              name = "Templates",
+              finder = overseer.template_finder(),
+              item_label = function(item) return item.name end,
+              on_select = function(item) overseer.run(item.id) end,
+            },
+          },
+          title = "Choose Template",
+        })
       end
     end,
   },

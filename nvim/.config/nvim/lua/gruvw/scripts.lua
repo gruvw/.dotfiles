@@ -112,6 +112,13 @@ autocmd({ "BufNewFile", "BufRead" }, {
   end
 })
 
+-- Custom filetypes
+vim.filetype.add({
+  pattern = {
+    [".*/templates/.*%.html"] = "tera",
+  },
+})
+
 -- Format on save (autoformat)
 autocmd({ "BufWritePre" }, {
   pattern = { "*.dart", "*.rs", "*.go" },

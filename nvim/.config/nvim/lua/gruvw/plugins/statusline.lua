@@ -56,16 +56,20 @@ local filetype_cmpnt = {
       spell = "s"
     end
 
-    -- Overseer status
-    local tasks = require("overseer.task_list").list_tasks({ unique = true, })
-    local tasks_by_status = require("overseer.util").tbl_group_by(tasks, "status")
     local status = ""
-    if tasks_by_status["RUNNING"] then
-      status = " R"
-    elseif tasks_by_status["FAILURE"] then
-      status = " F"
-    elseif tasks_by_status["SUCCESS"] then
-      status = " S"
+
+    -- Overseer status
+    if package.loaded["overseer"] then
+      local tasks = require("overseer.task_list").list_tasks({ unique = true, })
+      local tasks_by_status = require("overseer.util").tbl_group_by(tasks, "status")
+
+      if tasks_by_status["RUNNING"] then
+        status = " R"
+      elseif tasks_by_status["FAILURE"] then
+        status = " F"
+      elseif tasks_by_status["SUCCESS"] then
+        status = " S"
+      end
     end
 
     -- Copilot
@@ -111,8 +115,6 @@ return {
     dependencies = {
       -- https://github.com/nvim-tree/nvim-web-devicons
       "nvim-tree/nvim-web-devicons", -- icons support
-
-      "overseer.nvim",
     },
     config = function()
       require("lualine").setup({

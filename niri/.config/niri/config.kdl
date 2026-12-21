@@ -363,11 +363,12 @@ binds {
     Mod+C hotkey-overlay-title="Open Calendar: Google Calendar" { spawn "xdg-open" "https://calendar.google.com/"; }
     Mod+N hotkey-overlay-title="Open Text Editor: nvim" { spawn "alacritty" "-e" "nvim"; }
     Mod+B hotkey-overlay-title="Open Tasks Manager: btm" { spawn "alacritty" "-e" "btm"; }
+    Mod+A hotkey-overlay-title="Open vim-anywhere" { spawn "/home/gruvw/pathed/vim-anywhere"; }
 
     Super+Alt+L hotkey-overlay-title="Lock the Screen: swaylock" { spawn "swaylock"; }
 
-    Mod+I hotkey-overlay-title="Insert new workspace down" { spawn "/home/gruvw/.config/niri/scripts/new_down"; }
-    Mod+Shift+I hotkey-overlay-title="Move window down to new workspace" { spawn "/home/gruvw/.config/niri/scripts/new_down_move"; }
+    // Mod+I hotkey-overlay-title="Insert new workspace down" { spawn "/home/gruvw/.config/niri/scripts/new_down"; }
+    // Mod+Shift+I hotkey-overlay-title="Move window down to new workspace" { spawn "/home/gruvw/.config/niri/scripts/new_down_move"; }
 
     // Use spawn-sh to run a shell command. Do this if you need pipes, multiple commands, etc.
     // Note: the entire command goes as a single argument. It's passed verbatim to `sh -c`.
@@ -448,10 +449,10 @@ binds {
     // Mod+Ctrl+Page_Down { move-window-to-workspace-down; }
     // ...
 
-    Mod+Shift+Page_Down { move-workspace-down; }
-    Mod+Shift+Page_Up   { move-workspace-up; }
-    Mod+Ctrl+U         { move-workspace-down; }
-    Mod+Ctrl+I         { move-workspace-up; }
+    // Mod+Shift+Page_Down { move-workspace-down; }
+    // Mod+Shift+Page_Up   { move-workspace-up; }
+    // Mod+Ctrl+U         { move-workspace-down; }
+    // Mod+Ctrl+I         { move-workspace-up; }
 
     // You can bind mouse wheel scroll ticks using the following syntax.
     // These binds will change direction based on the natural-scroll setting.
@@ -493,36 +494,42 @@ binds {
     //
     // For example, with 2 workspaces + 1 empty, indices 3, 4, 5 and so on
     // will all refer to the 3rd workspace.
-    Mod+0 { focus-workspace 1; }
-    Mod+1 { focus-workspace 2; }
-    Mod+2 { focus-workspace 3; }
-    Mod+3 { focus-workspace 4; }
-    Mod+4 { focus-workspace 5; }
-    Mod+5 { focus-workspace 6; }
-    Mod+6 { focus-workspace 7; }
-    Mod+7 { focus-workspace 8; }
-    Mod+8 { focus-workspace 9; }
-    Mod+9 { focus-workspace 10; }
-    Mod+Shift+0 { move-column-to-workspace 1; }
-    Mod+Shift+1 { move-column-to-workspace 2; }
-    Mod+Shift+2 { move-column-to-workspace 3; }
-    Mod+Shift+3 { move-column-to-workspace 4; }
-    Mod+Shift+4 { move-column-to-workspace 5; }
-    Mod+Shift+5 { move-column-to-workspace 6; }
-    Mod+Shift+6 { move-column-to-workspace 7; }
-    Mod+Shift+7 { move-column-to-workspace 8; }
-    Mod+Shift+8 { move-column-to-workspace 9; }
-    Mod+Shift+9 { move-column-to-workspace 10; }
-    Mod+Ctrl+0 { spawn-sh "niri msg action move-column-to-workspace 1 --focus false"; }
-    Mod+Ctrl+1 { spawn-sh "niri msg action move-column-to-workspace 2 --focus false"; }
-    Mod+Ctrl+2 { spawn-sh "niri msg action move-column-to-workspace 3 --focus false"; }
-    Mod+Ctrl+3 { spawn-sh "niri msg action move-column-to-workspace 4 --focus false"; }
-    Mod+Ctrl+4 { spawn-sh "niri msg action move-column-to-workspace 5 --focus false"; }
-    Mod+Ctrl+5 { spawn-sh "niri msg action move-column-to-workspace 6 --focus false"; }
-    Mod+Ctrl+6 { spawn-sh "niri msg action move-column-to-workspace 7 --focus false"; }
-    Mod+Ctrl+7 { spawn-sh "niri msg action move-column-to-workspace 8 --focus false"; }
-    Mod+Ctrl+8 { spawn-sh "niri msg action move-column-to-workspace 9 --focus false"; }
-    Mod+Ctrl+9 { spawn-sh "niri msg action move-column-to-workspace 10 --focus false"; }
+
+    // Focus workspace
+    Mod+0 { focus-workspace "0"; }
+    Mod+1 { focus-workspace "1"; }
+    Mod+2 { focus-workspace "2"; }
+    Mod+3 { focus-workspace "3"; }
+    Mod+4 { focus-workspace "4"; }
+    Mod+5 { focus-workspace "5"; }
+    Mod+6 { focus-workspace "6"; }
+    Mod+7 { focus-workspace "7"; }
+    Mod+8 { focus-workspace "8"; }
+    Mod+9 { focus-workspace "9"; }
+
+    // Move column and follow
+    Mod+Shift+0 { move-column-to-workspace "0"; }
+    Mod+Shift+1 { move-column-to-workspace "1"; }
+    Mod+Shift+2 { move-column-to-workspace "2"; }
+    Mod+Shift+3 { move-column-to-workspace "3"; }
+    Mod+Shift+4 { move-column-to-workspace "4"; }
+    Mod+Shift+5 { move-column-to-workspace "5"; }
+    Mod+Shift+6 { move-column-to-workspace "6"; }
+    Mod+Shift+7 { move-column-to-workspace "7"; }
+    Mod+Shift+8 { move-column-to-workspace "8"; }
+    Mod+Shift+9 { move-column-to-workspace "9"; }
+
+    // Move column without following
+    Mod+Ctrl+0 { move-column-to-workspace "0" focus=false; }
+    Mod+Ctrl+1 { move-column-to-workspace "1" focus=false; }
+    Mod+Ctrl+2 { move-column-to-workspace "2" focus=false; }
+    Mod+Ctrl+3 { move-column-to-workspace "3" focus=false; }
+    Mod+Ctrl+4 { move-column-to-workspace "4" focus=false; }
+    Mod+Ctrl+5 { move-column-to-workspace "5" focus=false; }
+    Mod+Ctrl+6 { move-column-to-workspace "6" focus=false; }
+    Mod+Ctrl+7 { move-column-to-workspace "7" focus=false; }
+    Mod+Ctrl+8 { move-column-to-workspace "8" focus=false; }
+    Mod+Ctrl+9 { move-column-to-workspace "9" focus=false; }
 
     // Alternatively, there are commands to move just a single window:
     // Mod+Ctrl+1 { move-window-to-workspace 1; }
@@ -645,7 +652,22 @@ recent-windows {
     }
 }
 
-workspace "1"
-// workspace "2"
-// workspace "3"
-// workspace "4"
+// Laptop workspaces
+workspace "0" { open-on-output "eDP-1"; }
+workspace "1" { open-on-output "eDP-1"; }
+workspace "2" { open-on-output "eDP-1"; }
+workspace "3" { open-on-output "eDP-1"; }
+workspace "4" { open-on-output "eDP-1"; }
+workspace "5" { open-on-output "eDP-1"; }
+workspace "6" { open-on-output "eDP-1"; }
+
+// External monitor workspaces
+workspace "7" { open-on-output "DP-2"; }
+workspace "8" { open-on-output "DP-1"; }
+workspace "9" { open-on-output "HDMI-A-1"; }
+
+// Monitors scaling
+output "eDP-1" { scale 1.75; } // main
+output "DP-2" { scale 1.75; }
+output "DP-1" { scale 1.75; }
+output "HDMI-A-1" { scale 1.5; }

@@ -26,6 +26,9 @@ nnoremap <space>N :!nemo . &<CR>
 nnoremap <space><CR> :!nohup alacritty &>/dev/null &<CR>
 nnoremap <space>f :FZFlocate<CR>
 
+nnoremap <c-k> 10k
+nnoremap <c-j> 10j
+
 nnoremap os :vsplit<CR>
 nnoremap ov :view<CR>
 nnoremap oo :only<CR>
@@ -257,7 +260,7 @@ fileviewer *.[1-8] man ./%c | col -b
 "         \ shotwell,
 " fileviewer *.bmp,*.jpg,*.jpeg,*.png,*.gif,*.xpm
 "          \ identify %f
-filetype *.bmp,*.jpg,*.jpeg,*.png,*.gif,*.xpm nomacs %c %i &
+filetype *.bmp,*.jpg,*.jpeg,*.png,*.gif,*.xpm,*.svg nomacs %c %i &
 
 " OpenRaster
 filextype *.ora
