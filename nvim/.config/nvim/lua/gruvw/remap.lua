@@ -211,6 +211,7 @@ keymap("n", "<leader>gu", function() require("gitsigns").undo_stage_hunk() end, 
 keymap("n", "<leader>gd", function() require("gitsigns").diffthis() end, remap)
 keymap("n", "<leader>gR", function() require("gitsigns").reset_hunk() end, remap)
 keymap("n", "<leader>gg", ":G<CR>", remap)
+keymap("n", "<leader>gS", ":Git add %<CR>", remap) -- stage the current file
 
 -- Code (c)
 vim.api.nvim_create_autocmd("LspAttach", {
