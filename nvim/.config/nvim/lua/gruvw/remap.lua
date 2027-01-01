@@ -216,7 +216,8 @@ keymap("n", "<leader>gn", function() require("gitsigns").next_hunk() end, remap)
 keymap("n", "<leader>gN", function() require("gitsigns").prev_hunk() end, remap)
 keymap("n", "<leader>gs", function() require("gitsigns").stage_hunk() end, remap)
 keymap("n", "<leader>gu", function() require("gitsigns").undo_stage_hunk() end, remap)
-keymap("n", "<leader>gd", function() require("gitsigns").diffthis() end, remap)
+keymap("n", "<leader>gd", function() require("gitsigns").diffthis(nil, { unified = true }) end, remap) -- inline diff, unstaged, toggle
+keymap("n", "<leader>gD", function() require("gitsigns").diffthis() end, remap) -- side by side diff, unstaged
 keymap("n", "<leader>gR", function() require("gitsigns").reset_hunk() end, remap)
 keymap("n", "<leader>gg", ":G<CR>", remap)
 keymap("n", "<leader>gS", ":Git add %<CR>", remap) -- stage the current file

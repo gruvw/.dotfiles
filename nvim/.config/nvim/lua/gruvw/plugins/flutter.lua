@@ -19,6 +19,16 @@ return {
           run_via_dap = false,
         },
         lsp = {
+          -- dartls registers hover, definition, ... dynamically, only once its startup work is done (seconds on a cold start)
+          -- Refusing dynamic registration makes it announce them on attach, early requests then wait for the server
+          capabilities = function(capabilities)
+            for _, capability in pairs(capabilities.textDocument) do
+              if capability.dynamicRegistration then
+                capability.dynamicRegistration = false
+              end
+            end
+            return capabilities
+          end,
           settings = {
             showTodos = false,
             completeFunctionCalls = true,
