@@ -58,6 +58,10 @@ if status is-interactive
         end
     end
 
+    function nd -d "nix develop with fish shell"
+        nix develop $argv -c fish
+    end
+
     # Loads starship prompt
     starship init fish | source
 end

@@ -1,3 +1,3 @@
 -- ~/.config/nvim/after/ftplugin/arduino.lua
 
-vim.opt.commentstring = "// %s"
+vim.opt_local.commentstring = "// %s"

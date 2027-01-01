@@ -71,6 +71,28 @@ return {
         },
       })
 
+      -- Selection highlight hides matches on the selected row, redraw them on top (IncSearch = match_primary)
+      -- https://github.com/nvim-telescope/telescope.nvim/issues/3730 (once fixed, only needed for the different color)
+      local Highlighter = getmetatable(require("telescope.pickers.highlights").new({}))
+      local ns_selection = vim.api.nvim_create_namespace("telescope_selection") -- cleared by telescope on selection change
+      local hi_selection = Highlighter.hi_selection
+      Highlighter.hi_selection = function(self, row, caret)
+        hi_selection(self, row, caret)
+
+        local picker = self.picker
+        if not picker.sorter or not picker.sorter.highlighter then return end
+
+        local line = vim.api.nvim_buf_get_lines(picker.results_bufnr, row, row + 1, false)[1] or ""
+        for _, match in ipairs(picker.sorter:highlighter(picker:_get_prompt(), line) or {}) do
+          if type(match) == "number" then match = { start = match } end
+          vim.api.nvim_buf_set_extmark(picker.results_bufnr, ns_selection, row, match.start - 1, {
+            end_col = math.min(match.finish or match.start, #line),
+            hl_group = match.highlight or "IncSearch",
+            priority = 4097, -- selection uses the default extmark priority (4096)
+          })
+        end
+      end
+
       -- Load extensions
       telescope.load_extension("undo")
     end,

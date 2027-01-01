@@ -65,6 +65,10 @@ return {
             color = "#fd9353",
             alt = { "WARNING", "XXX", },
           },
+          LIMIT = {
+            icon = "L",
+            color = "#fd9353",
+          },
           NOTE = {
             icon = "N",
             color = "#787878",

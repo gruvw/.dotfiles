@@ -114,6 +114,9 @@ autocmd({ "BufNewFile", "BufRead" }, {
 
 -- Custom filetypes
 vim.filetype.add({
+  extension = {
+    drift = "sql",
+  },
   pattern = {
     [".*/templates/.*%.html"] = "tera",
   },

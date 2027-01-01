@@ -164,6 +164,14 @@ keymap("n", "<leader>ss", function() require("telescope.builtin").builtin() end,
 keymap("n", "<leader>sr", function() require("telescope.builtin").resume() end, remap)
 keymap("n", "<leader>sf", function() require("telescope.builtin").find_files() end, remap)
 keymap("n", "<leader>sg", function() require("telescope.builtin").live_grep() end, remap)
+keymap("n", "<leader>sG", function()
+  vim.ui.input({ prompt = "File glob: " }, function(glob)
+    if not glob then return end
+    require("telescope.builtin").live_grep({
+      glob_pattern = glob ~= "" and vim.split(glob, " ", { trimempty = true }) or nil,
+    })
+  end)
+end, remap)
 keymap("n", "<leader>sb", function() require("telescope.builtin").current_buffer_fuzzy_find() end, remap)
 keymap("n", "<leader>sc", function() require("telescope.builtin").commands() end, remap)
 keymap("n", "<leader>sd", function() require("telescope.builtin").lsp_document_symbols() end, remap)
